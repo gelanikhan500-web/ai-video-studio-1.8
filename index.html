@@ -1,0 +1,1386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes" />
+    <title>AI Video Studio</title>
+    <link rel="stylesheet" href="style.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+</head>
+<body>
+
+    <!-- ===== LOADING SCREEN ===== -->
+    <div id="loadingScreen">
+        <div class="loader-logo">
+            <div class="loader-icon">
+                <i class="fas fa-play-circle"></i>
+                <span class="loader-dot">•</span>
+            </div>
+            <h1>AI Video<span>Studio</span></h1>
+        </div>
+        <div class="loader-bar">
+            <div class="loader-fill"></div>
+        </div>
+        <p class="loader-tag">crafting your experience...</p>
+    </div>
+
+    <!-- ===== APP CONTAINER ===== -->
+    <div id="app" style="display:none;">
+
+        <!-- ===== AUTH VIEWS ===== -->
+        <div id="authContainer">
+
+            <!-- LOGIN -->
+            <div id="loginView" class="auth-view active">
+                <div class="auth-card glass">
+                    <div class="auth-brand">
+                        <i class="fas fa-play-circle"></i>
+                        <h2>AI Video<span>Studio</span></h2>
+                    </div>
+                    <h3>Welcome Back</h3>
+                    <p class="auth-sub">Sign in to continue creating</p>
+                    <form id="loginForm">
+                        <div class="input-group">
+                            <i class="fas fa-envelope"></i>
+                            <input type="email" id="loginEmail" placeholder="Email address" required />
+                        </div>
+                        <div class="input-group">
+                            <i class="fas fa-lock"></i>
+                            <input type="password" id="loginPassword" placeholder="Password" required />
+                            <i class="fas fa-eye toggle-pass" data-target="loginPassword"></i>
+                        </div>
+                        <div class="auth-options">
+                            <label class="remember-me">
+                                <input type="checkbox" /> Remember me
+                            </label>
+                            <a href="#" id="showForgot" class="forgot-link">Forgot password?</a>
+                        </div>
+                        <button type="submit" class="btn-primary btn-block">Sign In</button>
+                    </form>
+                    <div class="auth-divider"><span>or continue with</span></div>
+                    <button id="googleLoginBtn" class="btn-google btn-block">
+                        <i class="fab fa-google"></i> Google
+                    </button>
+                    <p class="auth-switch">Don't have an account? <a href="#" id="showSignup">Sign Up</a></p>
+                </div>
+            </div>
+
+            <!-- SIGNUP -->
+            <div id="signupView" class="auth-view">
+                <div class="auth-card glass">
+                    <div class="auth-brand">
+                        <i class="fas fa-play-circle"></i>
+                        <h2>AI Video<span>Studio</span></h2>
+                    </div>
+                    <h3>Create Account</h3>
+                    <p class="auth-sub">Start creating amazing AI videos</p>
+                    <form id="signupForm">
+                        <div class="input-group">
+                            <i class="fas fa-user"></i>
+                            <input type="text" id="signupName" placeholder="Full name" required />
+                        </div>
+                        <div class="input-group">
+                            <i class="fas fa-envelope"></i>
+                            <input type="email" id="signupEmail" placeholder="Email address" required />
+                        </div>
+                        <div class="input-group">
+                            <i class="fas fa-lock"></i>
+                            <input type="password" id="signupPassword" placeholder="Password (min 8 chars)" required minlength="8" />
+                            <i class="fas fa-eye toggle-pass" data-target="signupPassword"></i>
+                        </div>
+                        <button type="submit" class="btn-primary btn-block">Create Account</button>
+                    </form>
+                    <div class="auth-divider"><span>or continue with</span></div>
+                    <button id="googleSignupBtn" class="btn-google btn-block">
+                        <i class="fab fa-google"></i> Google
+                    </button>
+                    <p class="auth-switch">Already have an account? <a href="#" id="showLogin">Sign In</a></p>
+                </div>
+            </div>
+
+            <!-- FORGOT PASSWORD -->
+            <div id="forgotView" class="auth-view">
+                <div class="auth-card glass">
+                    <div class="auth-brand">
+                        <i class="fas fa-play-circle"></i>
+                        <h2>AI Video<span>Studio</span></h2>
+                    </div>
+                    <h3>Reset Password</h3>
+                    <p class="auth-sub">We'll send you an OTP to reset your password</p>
+                    <form id="forgotForm">
+                        <div class="input-group">
+                            <i class="fas fa-envelope"></i>
+                            <input type="email" id="forgotEmail" placeholder="Email address" required />
+                        </div>
+                        <button type="submit" class="btn-primary btn-block">Send OTP</button>
+                    </form>
+                    <p class="auth-switch"><a href="#" id="showLoginFromForgot">Back to Sign In</a></p>
+                </div>
+            </div>
+
+            <!-- OTP VERIFICATION -->
+            <div id="otpView" class="auth-view">
+                <div class="auth-card glass">
+                    <div class="auth-brand">
+                        <i class="fas fa-play-circle"></i>
+                        <h2>AI Video<span>Studio</span></h2>
+                    </div>
+                    <h3>Verify OTP</h3>
+                    <p class="auth-sub">Enter the 6-digit code sent to your email</p>
+                    <form id="otpForm">
+                        <div class="input-group">
+                            <i class="fas fa-shield-alt"></i>
+                            <input type="text" id="otpCode" placeholder="Enter OTP" maxlength="6" required />
+                        </div>
+                        <button type="submit" class="btn-primary btn-block">Verify</button>
+                    </form>
+                    <p class="auth-switch"><a href="#" id="resendOtp">Resend OTP</a></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== MAIN APP (DASHBOARD + PAGES) ===== -->
+        <div id="mainApp" style="display:none;">
+
+            <!-- TOP HEADER -->
+            <header class="app-header">
+                <div class="header-left">
+                    <button id="menuToggle" class="menu-btn"><i class="fas fa-bars"></i></button>
+                    <div class="header-brand">
+                        <i class="fas fa-play-circle"></i>
+                        <span>AI Video<span>Studio</span></span>
+                    </div>
+                </div>
+                <div class="header-right">
+                    <span class="credit-badge"><i class="fas fa-coins"></i> <span id="headerCredits">0</span></span>
+                    <div class="profile-avatar" id="profileAvatar">
+                        <img src="https://ui-avatars.com/api/?name=User&background=dc2626&color=fff&size=40" alt="User" />
+                    </div>
+                </div>
+            </header>
+
+            <!-- SIDEBAR -->
+            <nav class="sidebar" id="sidebar">
+                <div class="sidebar-inner">
+                    <div class="sidebar-profile">
+                        <img src="https://ui-avatars.com/api/?name=User&background=dc2626&color=fff&size=80" alt="User" id="sidebarAvatar" />
+                        <h4 id="sidebarName">User</h4>
+                        <p id="sidebarEmail">user@email.com</p>
+                    </div>
+                    <ul class="sidebar-menu">
+                        <li class="active" data-page="dashboard"><i class="fas fa-th-large"></i> Dashboard</li>
+                        <li data-page="image-to-video"><i class="fas fa-image"></i> Image to Video</li>
+                        <li data-page="text-to-video"><i class="fas fa-file-alt"></i> Text to Video</li>
+                        <li data-page="history"><i class="fas fa-history"></i> History</li>
+                        <li data-page="deposit"><i class="fas fa-wallet"></i> Deposit</li>
+                        <li class="divider"></li>
+                        <li id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</li>
+                    </ul>
+                </div>
+            </nav>
+
+            <!-- SIDEBAR OVERLAY -->
+            <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+            <!-- ===== PAGE CONTENT ===== -->
+            <main class="main-content" id="mainContent">
+
+                <!-- DASHBOARD -->
+                <section id="page-dashboard" class="page active">
+                    <div class="page-header">
+                        <h2>Dashboard</h2>
+                        <p>Welcome back, <span id="dashName">User</span>!</p>
+                    </div>
+                    <div class="stats-grid">
+                        <div class="stat-card glass">
+                            <div class="stat-icon"><i class="fas fa-coins"></i></div>
+                            <div class="stat-info">
+                                <span class="stat-label">Available Credits</span>
+                                <span class="stat-value" id="dashCredits">0</span>
+                            </div>
+                        </div>
+                        <div class="stat-card glass">
+                            <div class="stat-icon"><i class="fas fa-check-circle"></i></div>
+                            <div class="stat-info">
+                                <span class="stat-label">Used Credits</span>
+                                <span class="stat-value" id="dashUsed">0</span>
+                            </div>
+                        </div>
+                        <div class="stat-card glass">
+                            <div class="stat-icon"><i class="fas fa-video"></i></div>
+                            <div class="stat-info">
+                                <span class="stat-label">Videos Generated</span>
+                                <span class="stat-value" id="dashVideos">0</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="quick-actions">
+                        <button class="btn-primary" data-page="image-to-video"><i class="fas fa-image"></i> Image to Video</button>
+                        <button class="btn-primary" data-page="text-to-video"><i class="fas fa-file-alt"></i> Text to Video</button>
+                        <button class="btn-primary" data-page="deposit"><i class="fas fa-wallet"></i> Deposit</button>
+                    </div>
+                    <div class="recent-history">
+                        <h3>Recent Videos</h3>
+                        <div id="recentList" class="history-list"></div>
+                    </div>
+                </section>
+
+                <!-- IMAGE TO VIDEO -->
+                <section id="page-image-to-video" class="page">
+                    <div class="page-header">
+                        <h2><i class="fas fa-image"></i> Image to Video</h2>
+                        <p>Transform your images into stunning AI videos</p>
+                    </div>
+                    <div class="tool-card glass">
+                        <form id="imageToVideoForm">
+                            <div class="form-group">
+                                <label>Upload Image</label>
+                                <div class="upload-zone" id="imageUploadZone">
+                                    <i class="fas fa-cloud-upload-alt"></i>
+                                    <p>Drag & drop or click to upload</p>
+                                    <span>JPG, PNG, WEBP (max 10MB)</span>
+                                    <input type="file" id="imageInput" accept="image/*" hidden />
+                                </div>
+                                <div id="imagePreview" class="image-preview" style="display:none;">
+                                    <img id="previewImg" src="#" alt="Preview" />
+                                    <button type="button" id="removeImage" class="remove-btn"><i class="fas fa-times"></i></button>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Motion Prompt</label>
+                                <textarea id="motionPrompt" placeholder="Describe how the image should animate..." rows="3"></textarea>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Duration</label>
+                                    <select id="imgDuration">
+                                        <option value="5">5 seconds</option>
+                                        <option value="10" selected>10 seconds</option>
+                                        <option value="15">15 seconds</option>
+                                        <option value="30">30 seconds</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Aspect Ratio</label>
+                                    <select id="imgAspect">
+                                        <option value="16:9">16:9 (Landscape)</option>
+                                        <option value="9:16">9:16 (Portrait)</option>
+                                        <option value="1:1">1:1 (Square)</option>
+                                        <option value="4:3">4:3 (Standard)</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn-primary btn-block btn-generate">
+                                <i class="fas fa-rocket"></i> Generate Video (5 Credits)
+                            </button>
+                        </form>
+                        <div id="imgProgress" class="progress-container" style="display:none;">
+                            <div class="progress-bar"><div class="progress-fill" id="imgProgressFill"></div></div>
+                            <p id="imgProgressText">Processing...</p>
+                        </div>
+                        <div id="imgResult" class="result-container" style="display:none;">
+                            <video id="imgResultVideo" controls></video>
+                            <div class="result-actions">
+                                <button id="imgDownloadBtn" class="btn-primary"><i class="fas fa-download"></i> Download MP4</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- TEXT TO VIDEO -->
+                <section id="page-text-to-video" class="page">
+                    <div class="page-header">
+                        <h2><i class="fas fa-file-alt"></i> Text to Video</h2>
+                        <p>Generate videos from text prompts</p>
+                    </div>
+                    <div class="tool-card glass">
+                        <form id="textToVideoForm">
+                            <div class="form-group">
+                                <label>Prompt</label>
+                                <textarea id="textPrompt" placeholder="Describe the video you want to create..." rows="4"></textarea>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Style</label>
+                                    <select id="textStyle">
+                                        <option value="cinematic">Cinematic</option>
+                                        <option value="anime">Anime</option>
+                                        <option value="realistic">Realistic</option>
+                                        <option value="3d">3D Animation</option>
+                                        <option value="watercolor">Watercolor</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Duration</label>
+                                    <select id="textDuration">
+                                        <option value="5">5 seconds</option>
+                                        <option value="10" selected>10 seconds</option>
+                                        <option value="15">15 seconds</option>
+                                        <option value="30">30 seconds</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Aspect Ratio</label>
+                                    <select id="textAspect">
+                                        <option value="16:9">16:9 (Landscape)</option>
+                                        <option value="9:16">9:16 (Portrait)</option>
+                                        <option value="1:1">1:1 (Square)</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn-primary btn-block btn-generate">
+                                <i class="fas fa-rocket"></i> Generate Video (5 Credits)
+                            </button>
+                        </form>
+                        <div id="textProgress" class="progress-container" style="display:none;">
+                            <div class="progress-bar"><div class="progress-fill" id="textProgressFill"></div></div>
+                            <p id="textProgressText">Processing...</p>
+                        </div>
+                        <div id="textResult" class="result-container" style="display:none;">
+                            <video id="textResultVideo" controls></video>
+                            <div class="result-actions">
+                                <button id="textDownloadBtn" class="btn-primary"><i class="fas fa-download"></i> Download MP4</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- HISTORY -->
+                <section id="page-history" class="page">
+                    <div class="page-header">
+                        <h2><i class="fas fa-history"></i> History</h2>
+                        <p>All your generated videos</p>
+                    </div>
+                    <div id="historyList" class="history-list"></div>
+                    <div id="emptyHistory" class="empty-state">
+                        <i class="fas fa-video-slash"></i>
+                        <h3>No videos yet</h3>
+                        <p>Generate your first video using Image to Video or Text to Video</p>
+                    </div>
+                </section>
+
+                <!-- DEPOSIT -->
+                <section id="page-deposit" class="page">
+                    <div class="page-header">
+                        <h2><i class="fas fa-wallet"></i> Deposit</h2>
+                        <p>Add credits to your account</p>
+                    </div>
+                    <div class="deposit-grid">
+                        <div class="deposit-card glass">
+                            <h3>Payment Details</h3>
+                            <div class="payment-info">
+                                <p><strong>Method:</strong> Easypaisa</p>
+                                <p><strong>Account:</strong> 03268946071</p>
+                                <p><strong>Name:</strong> Qambeer Ali</p>
+                                <button id="copyAccountBtn" class="btn-outline"><i class="fas fa-copy"></i> Copy Account</button>
+                            </div>
+                            <div class="conversion-info">
+                                <p><i class="fas fa-info-circle"></i> PKR 50 = 12 Credits</p>
+                                <p><i class="fas fa-info-circle"></i> Min: PKR 50 | Max: PKR 50,000</p>
+                            </div>
+                        </div>
+                        <div class="deposit-card glass">
+                            <h3>Submit Payment</h3>
+                            <form id="depositForm">
+                                <div class="form-group">
+                                    <label>Deposit Amount (PKR)</label>
+                                    <input type="number" id="depositAmount" placeholder="Enter amount" min="50" max="50000" required />
+                                </div>
+                                <div class="form-group">
+                                    <label>Transaction ID (TRX ID)</label>
+                                    <input type="text" id="depositTrx" placeholder="Enter transaction ID" required />
+                                </div>
+                                <div class="form-group">
+                                    <label>Payment Screenshot</label>
+                                    <div class="upload-zone small" id="screenshotZone">
+                                        <i class="fas fa-camera"></i>
+                                        <p>Upload screenshot</p>
+                                        <input type="file" id="screenshotInput" accept="image/*" hidden required />
+                                    </div>
+                                    <div id="screenshotPreview" style="display:none;margin-top:10px;">
+                                        <img id="screenshotImg" src="#" alt="Screenshot" style="max-width:100%;max-height:150px;border-radius:8px;" />
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label>Optional Note</label>
+                                    <textarea id="depositNote" placeholder="Any additional info..." rows="2"></textarea>
+                                </div>
+                                <button type="submit" class="btn-primary btn-block">Confirm Payment</button>
+                            </form>
+                            <div id="depositSuccess" style="display:none;" class="success-message">
+                                <i class="fas fa-check-circle"></i>
+                                <p>Your payment has been submitted successfully and is awaiting admin approval.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </main>
+        </div>
+
+        <!-- ===== ADMIN PANEL ===== -->
+        <div id="adminPanel" style="display:none;">
+            <header class="admin-header">
+                <div class="admin-brand">
+                    <i class="fas fa-play-circle"></i>
+                    <span>AI Video<span>Studio</span> <small>Admin</small></span>
+                </div>
+                <button id="adminLogout" class="btn-outline"><i class="fas fa-sign-out-alt"></i> Logout</button>
+            </header>
+            <div class="admin-layout">
+                <aside class="admin-sidebar">
+                    <ul>
+                        <li class="active" data-admin="dashboard"><i class="fas fa-th-large"></i> Dashboard</li>
+                        <li data-admin="deposits"><i class="fas fa-credit-card"></i> Deposits</li>
+                        <li data-admin="users"><i class="fas fa-users"></i> Users</li>
+                        <li data-admin="settings"><i class="fas fa-cog"></i> Settings</li>
+                    </ul>
+                </aside>
+                <main class="admin-content">
+                    <!-- Admin Dashboard -->
+                    <div id="admin-dashboard" class="admin-page active">
+                        <h2>Admin Dashboard</h2>
+                        <div class="admin-stats">
+                            <div class="admin-stat"><span class="num" id="adminTotalUsers">0</span><label>Total Users</label></div>
+                            <div class="admin-stat"><span class="num" id="adminPendingDeposits">0</span><label>Pending Deposits</label></div>
+                            <div class="admin-stat"><span class="num" id="adminApprovedDeposits">0</span><label>Approved Deposits</label></div>
+                            <div class="admin-stat"><span class="num" id="adminTotalCredits">0</span><label>Total Credits Added</label></div>
+                            <div class="admin-stat"><span class="num" id="adminTotalVideos">0</span><label>Videos Generated</label></div>
+                        </div>
+                    </div>
+                    <!-- Admin Deposits -->
+                    <div id="admin-deposits" class="admin-page">
+                        <h2>Deposit Management</h2>
+                        <div id="adminDepositsList" class="admin-table-wrap"></div>
+                    </div>
+                    <!-- Admin Users -->
+                    <div id="admin-users" class="admin-page">
+                        <h2>Users</h2>
+                        <div id="adminUsersList" class="admin-table-wrap"></div>
+                    </div>
+                    <!-- Admin Settings -->
+                    <div id="admin-settings" class="admin-page">
+                        <h2>Settings</h2>
+                        <div class="settings-card glass">
+                            <h3>AI API Configuration</h3>
+                            <form id="adminSettingsForm">
+                                <div class="form-group">
+                                    <label>Image to Video API Key</label>
+                                    <input type="password" id="imgApiKey" placeholder="Enter API key" />
+                                </div>
+                                <div class="form-group">
+                                    <label>Text to Video API Key</label>
+                                    <input type="password" id="txtApiKey" placeholder="Enter API key" />
+                                </div>
+                                <div class="form-group">
+                                    <label>API Endpoint</label>
+                                    <input type="text" id="apiEndpoint" placeholder="https://api.example.com/v1" />
+                                </div>
+                                <button type="submit" class="btn-primary">Save Settings</button>
+                            </form>
+                        </div>
+                    </div>
+                </main>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ===== TOAST ===== -->
+    <div id="toast" class="toast"></div>
+
+    <script>
+        // ============================================================
+        //  AI VIDEO STUDIO – COMPLETE FRONTEND
+        //  (with mock backend / localStorage for demo)
+        // ============================================================
+
+        (function() {
+            'use strict';
+
+            // ---------- STATE ----------
+            const state = {
+                user: null,
+                credits: 0,
+                usedCredits: 0,
+                videos: [],
+                deposits: [],
+                users: [],
+                adminDeposits: [],
+                adminUsers: [],
+                isAdmin: false,
+                currentPage: 'dashboard',
+                adminPage: 'dashboard',
+                isAuthenticated: false,
+                otpEmail: '',
+                otpCode: '',
+                generatedVideos: [],
+            };
+
+            // ---------- DOM REFS ----------
+            const $ = (sel) => document.querySelector(sel);
+            const $$ = (sel) => document.querySelectorAll(sel);
+
+            const loadingScreen = $('#loadingScreen');
+            const app = $('#app');
+            const authContainer = $('#authContainer');
+            const mainApp = $('#mainApp');
+            const adminPanel = $('#adminPanel');
+            const toast = $('#toast');
+
+            // Auth views
+            const loginView = $('#loginView');
+            const signupView = $('#signupView');
+            const forgotView = $('#forgotView');
+            const otpView = $('#otpView');
+
+            // Sidebar
+            const sidebar = $('#sidebar');
+            const sidebarOverlay = $('#sidebarOverlay');
+            const menuToggle = $('#menuToggle');
+
+            // ---------- HELPERS ----------
+            function showToast(msg, type = 'info') {
+                toast.textContent = msg;
+                toast.className = 'toast show ' + type;
+                clearTimeout(toast._timer);
+                toast._timer = setTimeout(() => toast.className = 'toast', 3500);
+            }
+
+            function switchAuthView(viewId) {
+                $$('.auth-view').forEach(el => el.classList.remove('active'));
+                const target = document.getElementById(viewId);
+                if (target) target.classList.add('active');
+            }
+
+            function switchPage(pageId) {
+                $$('.page').forEach(el => el.classList.remove('active'));
+                const target = document.getElementById('page-' + pageId);
+                if (target) target.classList.add('active');
+                $$('.sidebar-menu li').forEach(el => el.classList.remove('active'));
+                const menuItem = document.querySelector(`.sidebar-menu li[data-page="${pageId}"]`);
+                if (menuItem) menuItem.classList.add('active');
+                state.currentPage = pageId;
+                closeSidebar();
+            }
+
+            function closeSidebar() {
+                sidebar.classList.remove('open');
+                sidebarOverlay.classList.remove('open');
+            }
+
+            function openSidebar() {
+                sidebar.classList.add('open');
+                sidebarOverlay.classList.add('open');
+            }
+
+            // ---------- LOADING ----------
+            function hideLoading() {
+                loadingScreen.style.opacity = '0';
+                loadingScreen.style.pointerEvents = 'none';
+                setTimeout(() => {
+                    loadingScreen.style.display = 'none';
+                    app.style.display = 'block';
+                }, 600);
+            }
+
+            // Simulate loading
+            setTimeout(hideLoading, 1800);
+
+            // ---------- AUTH ----------
+            function updateUI() {
+                if (state.isAuthenticated && state.user) {
+                    authContainer.style.display = 'none';
+                    mainApp.style.display = 'block';
+                    adminPanel.style.display = state.isAdmin ? 'block' : 'none';
+                    if (state.isAdmin) {
+                        mainApp.style.display = 'none';
+                    } else {
+                        mainApp.style.display = 'block';
+                    }
+                    // Update user info
+                    const name = state.user.name || 'User';
+                    const email = state.user.email || 'user@email.com';
+                    $('#sidebarName').textContent = name;
+                    $('#sidebarEmail').textContent = email;
+                    $('#dashName').textContent = name;
+                    const avatar = `https://ui-avatars.com/api/?name=${encodeURIComponent(name)}&background=dc2626&color=fff&size=80`;
+                    $('#sidebarAvatar').src = avatar;
+                    $('#profileAvatar img').src = avatar;
+                    $('#headerCredits').textContent = state.credits;
+                    $('#dashCredits').textContent = state.credits;
+                    $('#dashUsed').textContent = state.usedCredits;
+                    $('#dashVideos').textContent = state.videos.length;
+                    renderRecentHistory();
+                    renderHistory();
+                    if (state.isAdmin) renderAdminDashboard();
+                } else {
+                    authContainer.style.display = 'block';
+                    mainApp.style.display = 'none';
+                    adminPanel.style.display = 'none';
+                    switchAuthView('loginView');
+                }
+            }
+
+            // Mock login
+            function loginUser(email, password) {
+                // Check if user exists in localStorage
+                const users = JSON.parse(localStorage.getItem('ai_video_users') || '[]');
+                const user = users.find(u => u.email === email && u.password === password);
+                if (user) {
+                    state.user = user;
+                    state.isAuthenticated = true;
+                    state.credits = user.credits || 0;
+                    state.usedCredits = user.usedCredits || 0;
+                    state.videos = user.videos || [];
+                    state.deposits = user.deposits || [];
+                    state.isAdmin = user.isAdmin || false;
+                    localStorage.setItem('ai_video_session', JSON.stringify({ email: user.email, isAdmin: user.isAdmin || false }));
+                    updateUI();
+                    showToast('Welcome back, ' + user.name + '!', 'success');
+                    return true;
+                }
+                showToast('Invalid email or password', 'error');
+                return false;
+            }
+
+            function signupUser(name, email, password) {
+                const users = JSON.parse(localStorage.getItem('ai_video_users') || '[]');
+                if (users.find(u => u.email === email)) {
+                    showToast('Email already registered', 'error');
+                    return false;
+                }
+                const newUser = {
+                    id: 'u' + Date.now(),
+                    name,
+                    email,
+                    password,
+                    credits: 12, // bonus credits for signup
+                    usedCredits: 0,
+                    videos: [],
+                    deposits: [],
+                    isAdmin: false,
+                    createdAt: new Date().toISOString()
+                };
+                users.push(newUser);
+                localStorage.setItem('ai_video_users', JSON.stringify(users));
+                state.user = newUser;
+                state.isAuthenticated = true;
+                state.credits = newUser.credits;
+                state.usedCredits = 0;
+                state.videos = [];
+                state.deposits = [];
+                state.isAdmin = false;
+                localStorage.setItem('ai_video_session', JSON.stringify({ email: newUser.email, isAdmin: false }));
+                updateUI();
+                showToast('Account created! You got 12 free credits.', 'success');
+                return true;
+            }
+
+            function logoutUser() {
+                state.isAuthenticated = false;
+                state.user = null;
+                state.isAdmin = false;
+                localStorage.removeItem('ai_video_session');
+                updateUI();
+                showToast('Logged out', 'info');
+            }
+
+            // Check session
+            function checkSession() {
+                const session = JSON.parse(localStorage.getItem('ai_video_session') || 'null');
+                if (session) {
+                    const users = JSON.parse(localStorage.getItem('ai_video_users') || '[]');
+                    const user = users.find(u => u.email === session.email);
+                    if (user) {
+                        state.user = user;
+                        state.isAuthenticated = true;
+                        state.credits = user.credits || 0;
+                        state.usedCredits = user.usedCredits || 0;
+                        state.videos = user.videos || [];
+                        state.deposits = user.deposits || [];
+                        state.isAdmin = user.isAdmin || false;
+                        updateUI();
+                        return;
+                    }
+                }
+                updateUI();
+            }
+
+            // ---------- SAVE USER DATA ----------
+            function saveUserData() {
+                if (!state.user) return;
+                const users = JSON.parse(localStorage.getItem('ai_video_users') || '[]');
+                const idx = users.findIndex(u => u.email === state.user.email);
+                if (idx !== -1) {
+                    users[idx].credits = state.credits;
+                    users[idx].usedCredits = state.usedCredits;
+                    users[idx].videos = state.videos;
+                    users[idx].deposits = state.deposits;
+                    localStorage.setItem('ai_video_users', JSON.stringify(users));
+                }
+                // Update UI
+                $('#headerCredits').textContent = state.credits;
+                $('#dashCredits').textContent = state.credits;
+                $('#dashUsed').textContent = state.usedCredits;
+                $('#dashVideos').textContent = state.videos.length;
+            }
+
+            // ---------- CREDITS ----------
+            function hasEnoughCredits(amount = 5) {
+                return state.credits >= amount;
+            }
+
+            function deductCredits(amount = 5) {
+                if (!hasEnoughCredits(amount)) {
+                    showToast('Insufficient credits! Please deposit more.', 'error');
+                    return false;
+                }
+                state.credits -= amount;
+                state.usedCredits += amount;
+                saveUserData();
+                return true;
+            }
+
+            function addCredits(amount) {
+                state.credits += amount;
+                saveUserData();
+            }
+
+            // ---------- DEPOSIT ----------
+            function submitDeposit(amount, trxId, note, screenshot) {
+                const deposit = {
+                    id: 'd' + Date.now(),
+                    userId: state.user.id,
+                    userName: state.user.name,
+                    userEmail: state.user.email,
+                    amount: parseInt(amount),
+                    trxId: trxId,
+                    note: note || '',
+                    screenshot: screenshot || '',
+                    status: 'pending',
+                    createdAt: new Date().toISOString()
+                };
+                state.deposits.push(deposit);
+                // Also add to admin deposits
+                const adminDeposits = JSON.parse(localStorage.getItem('ai_admin_deposits') || '[]');
+                adminDeposits.push(deposit);
+                localStorage.setItem('ai_admin_deposits', JSON.stringify(adminDeposits));
+                saveUserData();
+                // Show success
+                $('#depositSuccess').style.display = 'block';
+                $('#depositForm').style.display = 'none';
+                showToast('Payment submitted! Awaiting admin approval.', 'success');
+                // Update admin if open
+                if (state.isAdmin) renderAdminDeposits();
+            }
+
+            // ---------- ADMIN ----------
+            function renderAdminDashboard() {
+                const users = JSON.parse(localStorage.getItem('ai_video_users') || '[]');
+                const deposits = JSON.parse(localStorage.getItem('ai_admin_deposits') || '[]');
+                const pending = deposits.filter(d => d.status === 'pending');
+                const approved = deposits.filter(d => d.status === 'approved');
+                let totalCredits = 0;
+                users.forEach(u => totalCredits += (u.credits || 0));
+                let totalVideos = 0;
+                users.forEach(u => totalVideos += (u.videos || []).length);
+
+                $('#adminTotalUsers').textContent = users.length;
+                $('#adminPendingDeposits').textContent = pending.length;
+                $('#adminApprovedDeposits').textContent = approved.length;
+                $('#adminTotalCredits').textContent = totalCredits;
+                $('#adminTotalVideos').textContent = totalVideos;
+            }
+
+            function renderAdminDeposits() {
+                const deposits = JSON.parse(localStorage.getItem('ai_admin_deposits') || '[]');
+                const container = $('#adminDepositsList');
+                if (!deposits.length) {
+                    container.innerHTML = '<p class="empty-state">No deposit requests</p>';
+                    return;
+                }
+                let html = `<table><thead><tr>
+                    <th>User</th><th>Email</th><th>Amount</th><th>TRX ID</th><th>Date</th><th>Status</th><th>Actions</th>
+                </tr></thead><tbody>`;
+                deposits.forEach(d => {
+                    const statusClass = d.status === 'approved' ? 'status-approved' : d.status === 'rejected' ? 'status-rejected' :
+                        'status-pending';
+                    html += `<tr>
+                        <td>${d.userName}</td>
+                        <td>${d.userEmail}</td>
+                        <td>PKR ${d.amount}</td>
+                        <td>${d.trxId}</td>
+                        <td>${new Date(d.createdAt).toLocaleDateString()}</td>
+                        <td><span class="status-badge ${statusClass}">${d.status}</span></td>
+                        <td>
+                            ${d.status === 'pending' ? `
+                                <button class="btn-small btn-approve" data-id="${d.id}">Approve</button>
+                                <button class="btn-small btn-reject" data-id="${d.id}">Reject</button>
+                            ` : '—'}
+                        </td>
+                    </tr>`;
+                });
+                html += '</tbody></table>';
+                container.innerHTML = html;
+
+                // Event listeners for approve/reject
+                container.querySelectorAll('.btn-approve').forEach(btn => {
+                    btn.addEventListener('click', () => approveDeposit(btn.dataset.id));
+                });
+                container.querySelectorAll('.btn-reject').forEach(btn => {
+                    btn.addEventListener('click', () => rejectDeposit(btn.dataset.id));
+                });
+            }
+
+            function approveDeposit(depositId) {
+                let deposits = JSON.parse(localStorage.getItem('ai_admin_deposits') || '[]');
+                const idx = deposits.findIndex(d => d.id === depositId);
+                if (idx === -1) return;
+                const deposit = deposits[idx];
+                if (deposit.status !== 'pending') return;
+                deposit.status = 'approved';
+                deposits[idx] = deposit;
+                localStorage.setItem('ai_admin_deposits', JSON.stringify(deposits));
+
+                // Add credits to user
+                const users = JSON.parse(localStorage.getItem('ai_video_users') || '[]');
+                const uidx = users.findIndex(u => u.email === deposit.userEmail);
+                if (uidx !== -1) {
+                    // Conversion: PKR 50 = 12 credits, every 10 PKR adds more
+                    const baseCredits = 12;
+                    const baseAmount = 50;
+                    let credits = 0;
+                    if (deposit.amount >= baseAmount) {
+                        credits = baseCredits + Math.floor((deposit.amount - baseAmount) / 10) * 2;
+                    }
+                    users[uidx].credits = (users[uidx].credits || 0) + credits;
+                    // Also update user's deposits
+                    const userDeposits = users[uidx].deposits || [];
+                    const dIdx = userDeposits.findIndex(d => d.id === depositId);
+                    if (dIdx !== -1) userDeposits[dIdx].status = 'approved';
+                    users[uidx].deposits = userDeposits;
+                    localStorage.setItem('ai_video_users', JSON.stringify(users));
+                    // If current user is the one who deposited, update state
+                    if (state.user && state.user.email === deposit.userEmail) {
+                        state.credits = users[uidx].credits || 0;
+                        state.deposits = users[uidx].deposits || [];
+                        saveUserData();
+                    }
+                    showToast(`Deposit approved! Added ${credits} credits to ${deposit.userName}`, 'success');
+                }
+                renderAdminDeposits();
+                renderAdminDashboard();
+            }
+
+            function rejectDeposit(depositId) {
+                let deposits = JSON.parse(localStorage.getItem('ai_admin_deposits') || '[]');
+                const idx = deposits.findIndex(d => d.id === depositId);
+                if (idx === -1) return;
+                const deposit = deposits[idx];
+                if (deposit.status !== 'pending') return;
+                deposit.status = 'rejected';
+                deposits[idx] = deposit;
+                localStorage.setItem('ai_admin_deposits', JSON.stringify(deposits));
+
+                // Update user's deposits
+                const users = JSON.parse(localStorage.getItem('ai_video_users') || '[]');
+                const uidx = users.findIndex(u => u.email === deposit.userEmail);
+                if (uidx !== -1) {
+                    const userDeposits = users[uidx].deposits || [];
+                    const dIdx = userDeposits.findIndex(d => d.id === depositId);
+                    if (dIdx !== -1) userDeposits[dIdx].status = 'rejected';
+                    users[uidx].deposits = userDeposits;
+                    localStorage.setItem('ai_video_users', JSON.stringify(users));
+                    if (state.user && state.user.email === deposit.userEmail) {
+                        state.deposits = users[uidx].deposits || [];
+                        saveUserData();
+                    }
+                }
+                showToast(`Deposit rejected for ${deposit.userName}`, 'info');
+                renderAdminDeposits();
+                renderAdminDashboard();
+            }
+
+            function renderAdminUsers() {
+                const users = JSON.parse(localStorage.getItem('ai_video_users') || '[]');
+                const container = $('#adminUsersList');
+                if (!users.length) {
+                    container.innerHTML = '<p class="empty-state">No users</p>';
+                    return;
+                }
+                let html = `<table><thead><tr>
+                    <th>Name</th><th>Email</th><th>Credits</th><th>Videos</th><th>Joined</th>
+                </tr></thead><tbody>`;
+                users.forEach(u => {
+                    html += `<tr>
+                        <td>${u.name}</td>
+                        <td>${u.email}</td>
+                        <td>${u.credits || 0}</td>
+                        <td>${(u.videos || []).length}</td>
+                        <td>${new Date(u.createdAt).toLocaleDateString()}</td>
+                    </tr>`;
+                });
+                html += '</tbody></table>';
+                container.innerHTML = html;
+            }
+
+            // ---------- VIDEO GENERATION (MOCK) ----------
+            function generateVideo(type, data) {
+                if (!hasEnoughCredits(5)) {
+                    showToast('Insufficient credits! Please deposit.', 'error');
+                    return;
+                }
+                // Deduct credits
+                deductCredits(5);
+
+                // Show progress
+                const progressContainer = type === 'image' ? $('#imgProgress') : $('#textProgress');
+                const progressFill = type === 'image' ? $('#imgProgressFill') : $('#textProgressFill');
+                const progressText = type === 'image' ? $('#imgProgressText') : $('#textProgressText');
+                const resultContainer = type === 'image' ? $('#imgResult') : $('#textResult');
+                const videoEl = type === 'image' ? $('#imgResultVideo') : $('#textResultVideo');
+
+                progressContainer.style.display = 'block';
+                resultContainer.style.display = 'none';
+
+                let progress = 0;
+                const interval = setInterval(() => {
+                    progress += Math.random() * 15 + 2;
+                    if (progress > 100) progress = 100;
+                    progressFill.style.width = progress + '%';
+                    progressText.textContent = progress < 100 ? 'Generating your video... ' + Math.floor(progress) +
+                        '%' : 'Almost done...';
+                    if (progress >= 100) {
+                        clearInterval(interval);
+                        // Mock video result
+                        setTimeout(() => {
+                            progressContainer.style.display = 'none';
+                            resultContainer.style.display = 'block';
+                            // Use a placeholder video
+                            videoEl.src = 'https://www.w3schools.com/html/mov_bbb.mp4';
+                            videoEl.load();
+                            // Save to history
+                            const videoEntry = {
+                                id: 'v' + Date.now(),
+                                type: type === 'image' ? 'Image to Video' : 'Text to Video',
+                                prompt: type === 'image' ? data.prompt || 'Image animation' : data.prompt || 'Text prompt',
+                                thumbnail: 'https://via.placeholder.com/320x180/333/fff?text=AI+Video',
+                                url: 'https://www.w3schools.com/html/mov_bbb.mp4',
+                                createdAt: new Date().toISOString()
+                            };
+                            state.videos.unshift(videoEntry);
+                            saveUserData();
+                            renderRecentHistory();
+                            renderHistory();
+                            $('#dashVideos').textContent = state.videos.length;
+                            showToast('Video generated successfully!', 'success');
+                        }, 800);
+                    }
+                }, 300);
+            }
+
+            // ---------- RENDER HISTORY ----------
+            function renderRecentHistory() {
+                const container = $('#recentList');
+                const recent = state.videos.slice(0, 3);
+                if (!recent.length) {
+                    container.innerHTML = '<p class="empty-state">No videos yet</p>';
+                    return;
+                }
+                container.innerHTML = recent.map(v => `
+                    <div class="history-item">
+                        <img src="${v.thumbnail}" alt="Thumbnail" />
+                        <div class="history-info">
+                            <strong>${v.prompt.substring(0, 30)}${v.prompt.length > 30 ? '...' : ''}</strong>
+                            <span>${v.type}</span>
+                        </div>
+                        <button class="btn-download" data-url="${v.url}"><i class="fas fa-download"></i></button>
+                    </div>
+                `).join('');
+                container.querySelectorAll('.btn-download').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const a = document.createElement('a');
+                        a.href = btn.dataset.url;
+                        a.download = 'video.mp4';
+                        a.click();
+                    });
+                });
+            }
+
+            function renderHistory() {
+                const container = $('#historyList');
+                const empty = $('#emptyHistory');
+                if (!state.videos.length) {
+                    container.innerHTML = '';
+                    empty.style.display = 'block';
+                    return;
+                }
+                empty.style.display = 'none';
+                container.innerHTML = state.videos.map(v => `
+                    <div class="history-item full">
+                        <img src="${v.thumbnail}" alt="Thumbnail" />
+                        <div class="history-info">
+                            <strong>${v.prompt}</strong>
+                            <span>${v.type}</span>
+                            <small>${new Date(v.createdAt).toLocaleString()}</small>
+                        </div>
+                        <div class="history-actions">
+                            <button class="btn-download" data-url="${v.url}"><i class="fas fa-download"></i></button>
+                            <button class="btn-delete" data-id="${v.id}"><i class="fas fa-trash"></i></button>
+                        </div>
+                    </div>
+                `).join('');
+                container.querySelectorAll('.btn-download').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const a = document.createElement('a');
+                        a.href = btn.dataset.url;
+                        a.download = 'video.mp4';
+                        a.click();
+                    });
+                });
+                container.querySelectorAll('.btn-delete').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const id = btn.dataset.id;
+                        state.videos = state.videos.filter(v => v.id !== id);
+                        saveUserData();
+                        renderHistory();
+                        renderRecentHistory();
+                        $('#dashVideos').textContent = state.videos.length;
+                        showToast('Video deleted', 'info');
+                    });
+                });
+            }
+
+            // ---------- EVENT BINDING ----------
+            function init() {
+                // Auth switches
+                $('#showSignup').addEventListener('click', (e) => { e.preventDefault();
+                    switchAuthView('signupView'); });
+                $('#showLogin').addEventListener('click', (e) => { e.preventDefault();
+                    switchAuthView('loginView'); });
+                $('#showForgot').addEventListener('click', (e) => { e.preventDefault();
+                    switchAuthView('forgotView'); });
+                $('#showLoginFromForgot').addEventListener('click', (e) => { e.preventDefault();
+                    switchAuthView('loginView'); });
+
+                // Login
+                $('#loginForm').addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const email = $('#loginEmail').value.trim();
+                    const password = $('#loginPassword').value;
+                    loginUser(email, password);
+                });
+
+                // Signup
+                $('#signupForm').addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const name = $('#signupName').value.trim();
+                    const email = $('#signupEmail').value.trim();
+                    const password = $('#signupPassword').value;
+                    if (password.length < 8) {
+                        showToast('Password must be at least 8 characters', 'error');
+                        return;
+                    }
+                    signupUser(name, email, password);
+                });
+
+                // Forgot password (mock OTP)
+                $('#forgotForm').addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const email = $('#forgotEmail').value.trim();
+                    if (!email) { showToast('Please enter your email', 'error'); return; }
+                    state.otpEmail = email;
+                    const otp = Math.floor(100000 + Math.random() * 900000);
+                    state.otpCode = String(otp);
+                    showToast(`OTP sent to ${email} (demo: ${otp})`, 'success');
+                    switchAuthView('otpView');
+                });
+
+                // OTP Verify
+                $('#otpForm').addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const code = $('#otpCode').value.trim();
+                    if (code === state.otpCode) {
+                        showToast('OTP verified! You can reset your password. (Demo)', 'success');
+                        switchAuthView('loginView');
+                    } else {
+                        showToast('Invalid OTP', 'error');
+                    }
+                });
+
+                $('#resendOtp').addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const otp = Math.floor(100000 + Math.random() * 900000);
+                    state.otpCode = String(otp);
+                    showToast(`New OTP sent (demo: ${otp})`, 'info');
+                });
+
+                // Google login (mock)
+                document.querySelectorAll('#googleLoginBtn, #googleSignupBtn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const email = 'user' + Date.now() + '@gmail.com';
+                        const name = 'Google User';
+                        const users = JSON.parse(localStorage.getItem('ai_video_users') || '[]');
+                        let user = users.find(u => u.email === email);
+                        if (!user) {
+                            user = {
+                                id: 'u' + Date.now(),
+                                name,
+                                email,
+                                password: 'google_' + Date.now(),
+                                credits: 12,
+                                usedCredits: 0,
+                                videos: [],
+                                deposits: [],
+                                isAdmin: false,
+                                createdAt: new Date().toISOString()
+                            };
+                            users.push(user);
+                            localStorage.setItem('ai_video_users', JSON.stringify(users));
+                        }
+                        state.user = user;
+                        state.isAuthenticated = true;
+                        state.credits = user.credits || 0;
+                        state.usedCredits = user.usedCredits || 0;
+                        state.videos = user.videos || [];
+                        state.deposits = user.deposits || [];
+                        state.isAdmin = user.isAdmin || false;
+                        localStorage.setItem('ai_video_session', JSON.stringify({ email: user.email, isAdmin: user
+                                .isAdmin || false }));
+                        updateUI();
+                        showToast('Welcome, ' + user.name + '!', 'success');
+                    });
+                });
+
+                // Sidebar toggle
+                menuToggle.addEventListener('click', openSidebar);
+                sidebarOverlay.addEventListener('click', closeSidebar);
+
+                // Sidebar navigation
+                $$('.sidebar-menu li[data-page]').forEach(item => {
+                    item.addEventListener('click', () => {
+                        const page = item.dataset.page;
+                        if (page === 'dashboard' || page === 'image-to-video' || page === 'text-to-video' ||
+                            page === 'history' || page === 'deposit') {
+                            switchPage(page);
+                        }
+                    });
+                });
+
+                // Quick action buttons
+                $$('.quick-actions .btn-primary').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const page = btn.dataset.page;
+                        if (page) switchPage(page);
+                    });
+                });
+
+                // Logout
+                $('#logoutBtn').addEventListener('click', logoutUser);
+                $('#adminLogout').addEventListener('click', () => {
+                    state.isAdmin = false;
+                    logoutUser();
+                });
+
+                // Admin sidebar
+                $$('.admin-sidebar li').forEach(item => {
+                    item.addEventListener('click', () => {
+                        $$('.admin-sidebar li').forEach(el => el.classList.remove('active'));
+                        item.classList.add('active');
+                        const page = item.dataset.admin;
+                        $$('.admin-page').forEach(el => el.classList.remove('active'));
+                        const target = document.getElementById('admin-' + page);
+                        if (target) target.classList.add('active');
+                        state.adminPage = page;
+                        if (page === 'deposits') renderAdminDeposits();
+                        if (page === 'users') renderAdminUsers();
+                        if (page === 'dashboard') renderAdminDashboard();
+                    });
+                });
+
+                // Image to Video
+                const uploadZone = $('#imageUploadZone');
+                const imageInput = $('#imageInput');
+                const imagePreview = $('#imagePreview');
+                const previewImg = $('#previewImg');
+
+                uploadZone.addEventListener('click', () => imageInput.click());
+                uploadZone.addEventListener('dragover', (e) => { e.preventDefault();
+                    uploadZone.classList.add('dragover'); });
+                uploadZone.addEventListener('dragleave', () => uploadZone.classList.remove('dragover'));
+                uploadZone.addEventListener('drop', (e) => {
+                    e.preventDefault();
+                    uploadZone.classList.remove('dragover');
+                    if (e.dataTransfer.files.length) {
+                        imageInput.files = e.dataTransfer.files;
+                        handleImageFile(e.dataTransfer.files[0]);
+                    }
+                });
+                imageInput.addEventListener('change', () => {
+                    if (imageInput.files.length) handleImageFile(imageInput.files[0]);
+                });
+
+                function handleImageFile(file) {
+                    if (!file.type.startsWith('image/')) { showToast('Please upload an image', 'error'); return; }
+                    const reader = new FileReader();
+                    reader.onload = (e) => {
+                        previewImg.src = e.target.result;
+                        imagePreview.style.display = 'block';
+                        uploadZone.style.display = 'none';
+                    };
+                    reader.readAsDataURL(file);
+                }
+
+                $('#removeImage').addEventListener('click', () => {
+                    imagePreview.style.display = 'none';
+                    uploadZone.style.display = 'block';
+                    imageInput.value = '';
+                });
+
+                $('#imageToVideoForm').addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    if (!imageInput.files.length) { showToast('Please upload an image', 'error'); return; }
+                    const prompt = $('#motionPrompt').value.trim() || 'Animate this image';
+                    const duration = $('#imgDuration').value;
+                    const aspect = $('#imgAspect').value;
+                    generateVideo('image', { prompt, duration, aspect });
+                });
+
+                // Text to Video
+                $('#textToVideoForm').addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const prompt = $('#textPrompt').value.trim();
+                    if (!prompt) { showToast('Please enter a prompt', 'error'); return; }
+                    const style = $('#textStyle').value;
+                    const duration = $('#textDuration').value;
+                    const aspect = $('#textAspect').value;
+                    generateVideo('text', { prompt, style, duration, aspect });
+                });
+
+                // Download buttons for results
+                $('#imgDownloadBtn').addEventListener('click', () => {
+                    const video = $('#imgResultVideo');
+                    if (video.src) { const a = document.createElement('a');
+                        a.href = video.src;
+                        a.download = 'image-video.mp4';
+                        a.click(); }
+                });
+                $('#textDownloadBtn').addEventListener('click', () => {
+                    const video = $('#textResultVideo');
+                    if (video.src) { const a = document.createElement('a');
+                        a.href = video.src;
+                        a.download = 'text-video.mp4';
+                        a.click(); }
+                });
+
+                // Deposit
+                $('#copyAccountBtn').addEventListener('click', () => {
+                    navigator.clipboard.writeText('03268946071').then(() => {
+                        showToast('Account number copied!', 'success');
+                    }).catch(() => {
+                        // Fallback
+                        const ta = document.createElement('textarea');
+                        ta.value = '03268946071';
+                        document.body.appendChild(ta);
+                        ta.select();
+                        document.execCommand('copy');
+                        ta.remove();
+                        showToast('Account number copied!', 'success');
+                    });
+                });
+
+                // Screenshot upload for deposit
+                const screenshotZone = $('#screenshotZone');
+                const screenshotInput = $('#screenshotInput');
+                const screenshotPreview = $('#screenshotPreview');
+                const screenshotImg = $('#screenshotImg');
+
+                screenshotZone.addEventListener('click', () => screenshotInput.click());
+                screenshotInput.addEventListener('change', () => {
+                    if (screenshotInput.files.length) {
+                        const file = screenshotInput.files[0];
+                        const reader = new FileReader();
+                        reader.onload = (e) => {
+                            screenshotImg.src = e.target.result;
+                            screenshotPreview.style.display = 'block';
+                            screenshotZone.style.display = 'none';
+                        };
+                        reader.readAsDataURL(file);
+                    }
+                });
+
+                $('#depositForm').addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const amount = $('#depositAmount').value;
+                    const trxId = $('#depositTrx').value.trim();
+                    const note = $('#depositNote').value.trim();
+                    if (!amount || amount < 50 || amount > 50000) {
+                        showToast('Amount must be between PKR 50 and PKR 50,000', 'error');
+                        return;
+                    }
+                    if (!trxId) { showToast('Please enter transaction ID', 'error'); return; }
+                    if (!screenshotInput.files.length) { showToast('Please upload payment screenshot', 'error'); return; }
+                    // In a real app, you'd upload the file to server
+                    const reader = new FileReader();
+                    reader.onload = (e) => {
+                        const screenshotData = e.target.result;
+                        submitDeposit(amount, trxId, note, screenshotData);
+                    };
+                    reader.readAsDataURL(screenshotInput.files[0]);
+                });
+
+                // Admin settings
+                $('#adminSettingsForm').addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const imgKey = $('#imgApiKey').value;
+                    const txtKey = $('#txtApiKey').value;
+                    const endpoint = $('#apiEndpoint').value;
+                    localStorage.setItem('ai_api_settings', JSON.stringify({ imgKey, txtKey, endpoint }));
+                    showToast('Settings saved!', 'success');
+                });
+
+                // Load saved settings
+                const savedSettings = JSON.parse(localStorage.getItem('ai_api_settings') || 'null');
+                if (savedSettings) {
+                    $('#imgApiKey').value = savedSettings.imgKey || '';
+                    $('#txtApiKey').value = savedSettings.txtKey || '';
+                    $('#apiEndpoint').value = savedSettings.endpoint || '';
+                }
+
+                // Toggle password visibility
+                $$('.toggle-pass').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const target = document.getElementById(btn.dataset.target);
+                        if (target) {
+                            target.type = target.type === 'password' ? 'text' : 'password';
+                            btn.classList.toggle('fa-eye');
+                            btn.classList.toggle('fa-eye-slash');
+                        }
+                    });
+                });
+
+                // Init
+                checkSession();
+
+                // If admin, load admin data
+                if (state.isAdmin) {
+                    renderAdminDashboard();
+                    renderAdminDeposits();
+                    renderAdminUsers();
+                }
+            }
+
+            // Run on DOM ready
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', init);
+            } else {
+                init();
+            }
+
+        })();
+    </script>
+
+</body>
+</html>
